@@ -1,6 +1,6 @@
 import type { AssetId } from './assets';
 
-export const PORTFOLIO_URL = '<YOUR_PRODUCTION_URL>';
+export const PORTFOLIO_URL = 'https://sathyarv-portfolio.pages.dev';
 
 export type SectionId =
   | 'home'

@@ -2,6 +2,8 @@
 
 Personal portfolio for Sathya R V — B.E. Computer Science and Engineering undergraduate at KPR Institute of Engineering and Technology (KPRIET), Coimbatore.
 
+**Live Site:** [https://sathyarv-portfolio.pages.dev](https://sathyarv-portfolio.pages.dev)
+
 ## Tech Stack
 
 - **Framework:** React 19, TypeScript
@@ -31,5 +33,4 @@ Cloudflare Pages build settings:
 
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
-
-Before deploying to your live Cloudflare Pages domain, replace `<YOUR_PRODUCTION_URL>` in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `src/data/portfolioData.ts`.
+- **Production URL:** [https://sathyarv-portfolio.pages.dev](https://sathyarv-portfolio.pages.dev)

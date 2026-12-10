@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: <YOUR_PRODUCTION_URL>/sitemap.xml
+Sitemap: https://sathyarv-portfolio.pages.dev/sitemap.xml
