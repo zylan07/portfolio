@@ -1,0 +1,284 @@
+:root {
+  --pill-nav-clearance: 60px;
+}
+
+:root,
+[data-theme="light"] {
+  /* Core Palette Tokens */
+  --bg-canvas: #F1EEE8;
+  --text-primary: #041D1A;
+  --text-secondary: #234742;
+  --text-muted: #466B65;
+  --border-hairline: rgba(8, 53, 48, 0.16);
+
+  /* Hero Section */
+  --hero-outer: #041D1A;
+  --hero-poster-bg: #F1EEE8;
+  --hero-poster-grad: radial-gradient(ellipse 56% 62% at 50% 44%, rgba(220, 232, 227, 0.96) 0%, rgba(232, 239, 234, 0.72) 52%, rgba(241, 238, 232, 0) 100%);
+  --hero-bloom-grad: radial-gradient(ellipse 46% 52% at 50% 44%, rgba(220, 232, 227, 0.85) 0%, rgba(220, 232, 227, 0.30) 48%, rgba(241, 238, 232, 0) 100%);
+  --hero-wordmark: #083530;
+  --hero-nav-pill: rgba(8, 53, 48, 0.12);
+  --hero-cta-bg: #083530;
+  --hero-cta-text: #F1EEE8;
+  --hero-drawer-bg: rgba(250, 248, 243, 0.96);
+
+  /* Section 01: About */
+  --about-outer-bg: #F1EEE8;
+  --about-monolith-bg: #041D1A;
+  --about-monolith-grad: radial-gradient(ellipse 72% 66% at 78% 14%, rgba(14, 79, 74, 0.92) 0%, rgba(8, 53, 48, 0.72) 48%, rgba(4, 29, 26, 0) 100%);
+  --about-monolith-border: rgba(241, 238, 232, 0.22);
+  --about-wordmark: #F1EEE8;
+
+  /* Section 02: Experience */
+  --exp-stage-grad: radial-gradient(ellipse 75% 60% at 50% 42%, rgba(250, 248, 243, 0.7) 0%, rgba(241, 238, 232, 0) 70%);
+  --exp-kinetic-upper: rgba(14, 79, 74, 0.13);
+  --exp-card-bg: #041D1A;
+  --exp-card-grad: radial-gradient(ellipse 72% 68% at 88% 12%, rgba(14, 79, 74, 0.88) 0%, rgba(8, 53, 48, 0.45) 48%, rgba(4, 29, 26, 0) 100%);
+  --exp-card-border: rgba(14, 79, 74, 0.35);
+  --exp-dock-bg: rgba(241, 238, 232, 0.92);
+  --exp-stat-bg: #FAF8F3;
+  --exp-stat-border: rgba(8, 53, 48, 0.18);
+  --exp-stat-left: #083530;
+  --exp-stat-val: #083530;
+  --exp-stat-lbl: #041D1A;
+  --exp-stat-sub: #2A544E;
+  --exp-pill-active-bg: #083530;
+  --exp-pill-active-text: #F1EEE8;
+
+  /* Section 03: Technical Toolkit */
+  --skills-stage-glow: none;
+  --skills-text-mono: #083530;
+  --skills-border-hairline: rgba(8, 53, 48, 0.22);
+  --skills-border-hover: rgba(8, 53, 48, 0.48);
+  --skills-nav-bg: #FAF8F3;
+  --skills-nav-hover-bg: #FFFFFF;
+  --skills-nav-active-bg: linear-gradient(135deg, #041D1A 0%, #083530 100%);
+  --skills-nav-active-border: #041D1A;
+  --skills-nav-active-text: #F1EEE8;
+  --skills-nav-active-count: #D8E6E1;
+  --skills-nav-border: rgba(8, 53, 48, 0.22);
+  --skills-card-bg: #FAF8F3;
+  --skills-card-border: rgba(8, 53, 48, 0.22);
+  --skills-card-shadow: 0 12px 24px -12px rgba(4, 29, 26, 0.14);
+  --skills-icon-bg: rgba(8, 53, 48, 0.06);
+  --skills-icon-border: rgba(8, 53, 48, 0.14);
+  --skills-outcomes-bg: #FAF8F3;
+  --skills-outcomes-border: rgba(8, 53, 48, 0.22);
+
+  /* Section 04: Projects */
+  --proj-stage-grad: radial-gradient(ellipse 60% 60% at 50% 48%, rgba(14, 79, 74, 0.08) 0%, rgba(241, 238, 232, 0) 100%);
+  --proj-dock-bg: #FAF8F3;
+  --proj-dock-border: rgba(8, 53, 48, 0.18);
+  --proj-pill-active-bg: #083530;
+  --proj-pill-active-text: #F1EEE8;
+  --proj-cta-bg: #083530;
+  --proj-cta-text: #F1EEE8;
+  --proj-drawer-bg: #FAF8F3;
+  --proj-drawer-text: #041D1A;
+  --proj-drawer-backdrop: rgba(4, 29, 26, 0.34);
+
+  /* Section 05: Leadership & Volunteering */
+  --lv-stage-glow: none;
+  --lv-text-mono: #083530;
+  --lv-border-hairline: rgba(8, 53, 48, 0.20);
+  --lv-border-hover: rgba(8, 53, 48, 0.44);
+  --lv-spine-color: rgba(8, 53, 48, 0.24);
+  --lv-card-bg: #FAF8F3;
+  --lv-card-shadow: 0 12px 28px -16px rgba(4, 29, 26, 0.16);
+  --lv-node-idle: #FAF8F3;
+  --lv-node-border: #083530;
+
+  /* Section 06: Achievements */
+  --lead-stage-grad: radial-gradient(ellipse 68% 60% at 60% 45%, rgba(250, 248, 243, 0.7) 0%, rgba(241, 238, 232, 0) 100%);
+  --lead-spotlight-bg: #041D1A;
+  --lead-spotlight-grad: radial-gradient(circle at 92% 8%, rgba(14, 79, 74, 0.85) 0%, rgba(8, 53, 48, 0.55) 45%, rgba(4, 29, 26, 0) 80%);
+  --lead-spotlight-border: rgba(241, 238, 232, 0.20);
+  --lead-face-grad: linear-gradient(135deg, #062521 0%, #0D4B45 100%);
+  --lead-face-border: rgba(241, 238, 232, 0.24);
+  --lead-dock-bg: #FAF8F3;
+  --lead-dock-border: rgba(8, 53, 48, 0.18);
+  --lead-coding-bg: #062521;
+  --lead-coding-border: rgba(8, 53, 48, 0.25);
+
+  /* Section 07: Certificates */
+  --cred-stage-grad: radial-gradient(ellipse 62% 54% at 50% 48%, rgba(14, 79, 74, 0.08) 0%, rgba(241, 238, 232, 0) 100%);
+  --cred-dock-bg: #FAF8F3;
+  --cred-dock-border: rgba(8, 53, 48, 0.18);
+  --cred-strip-bg: rgba(241, 238, 232, 0.65);
+  --cred-cta-bg: #041D1A;
+  --cred-cta-text: #FAF8F3;
+
+  /* Section 08: Contact & Footer */
+  --bg-page: #F1EEE8;
+  --bg-glow: rgba(250, 248, 243, 0.92);
+  --bg-glow-mid: rgba(241, 238, 232, 0.35);
+  --contact-text-primary: #041D1A;
+  --contact-text-secondary: #083530;
+  --contact-text-copy: #234742;
+  --contact-text-accent-hover: #0E4F4A;
+  --btn-primary-bg: #041D1A;
+  --btn-primary-text: #F1EEE8;
+  --btn-primary-hover: #083530;
+  --btn-secondary-bg: #FAF8F3;
+  --btn-secondary-text: #041D1A;
+  --btn-secondary-border: rgba(8, 53, 48, 0.25);
+  --btn-secondary-hover: #041D1A;
+  --panel-bg: #FAF8F3;
+  --panel-border: rgba(8, 53, 48, 0.16);
+  --panel-divider: rgba(8, 53, 48, 0.15);
+  --panel-shadow: 0 24px 48px -20px rgba(4, 29, 26, 0.14);
+  --card-bg: #041D1A;
+  --card-grad-top: #041D1A;
+  --card-grad-bot: #083530;
+  --card-sheen: rgba(14, 79, 74, 0.45);
+  --card-border: rgba(241, 238, 232, 0.22);
+  --card-shadow: 0 32px 64px -20px rgba(4, 29, 26, 0.55);
+  --lanyard-base: #041D1A;
+  --lanyard-sheen: #0E4F4A;
+  --lanyard-stitch: rgba(241, 238, 232, 0.28);
+  --lanyard-ring-stroke: #D8E6E1;
+  --punch-bg: #F1EEE8;
+  --id-photo-bg: #E7E2D8;
+  --footer-border: rgba(8, 53, 48, 0.15);
+  --footer-text: #083530;
+}
+
+[data-theme="dark"] {
+  /* Core Palette Tokens */
+  --bg-canvas: #041D1A;
+  --text-primary: #F1EEE8;
+  --text-secondary: #D8E6E1;
+  --text-muted: #9FBAB3;
+  --border-hairline: rgba(241, 238, 232, 0.18);
+
+  /* Hero Section */
+  --hero-outer: #F1EEE8;
+  --hero-poster-bg: #041D1A;
+  --hero-poster-grad: radial-gradient(ellipse 56% 62% at 50% 44%, rgba(14, 79, 74, 0.96) 0%, rgba(8, 53, 48, 0.78) 52%, rgba(4, 29, 26, 0) 100%);
+  --hero-bloom-grad: radial-gradient(ellipse 46% 52% at 50% 44%, rgba(14, 79, 74, 0.72) 0%, rgba(14, 79, 74, 0.25) 48%, rgba(4, 29, 26, 0) 100%);
+  --hero-wordmark: #F1EEE8;
+  --hero-nav-pill: rgba(241, 238, 232, 0.18);
+  --hero-cta-bg: #F1EEE8;
+  --hero-cta-text: #083530;
+  --hero-drawer-bg: rgba(8, 51, 46, 0.96);
+
+  /* Section 01: About */
+  --about-outer-bg: #041D1A;
+  --about-monolith-bg: #09322D;
+  --about-monolith-grad: radial-gradient(ellipse 74% 68% at 78% 14%, rgba(14, 79, 74, 0.95) 0%, rgba(9, 50, 45, 0.75) 50%, rgba(9, 50, 45, 0) 100%);
+  --about-monolith-border: rgba(241, 238, 232, 0.24);
+  --about-wordmark: #F1EEE8;
+
+  /* Section 02: Experience */
+  --exp-stage-grad: radial-gradient(ellipse 75% 60% at 50% 42%, rgba(14, 79, 74, 0.44) 0%, rgba(8, 53, 48, 0.65) 48%, rgba(4, 29, 26, 0) 100%);
+  --exp-kinetic-upper: rgba(241, 238, 232, 0.08);
+  --exp-card-bg: #0A332E;
+  --exp-card-grad: radial-gradient(ellipse 72% 68% at 88% 12%, rgba(14, 79, 74, 0.95) 0%, rgba(10, 51, 46, 0.55) 52%, rgba(10, 51, 46, 0) 100%);
+  --exp-card-border: rgba(241, 238, 232, 0.24);
+  --exp-dock-bg: rgba(7, 36, 32, 0.94);
+  --exp-stat-bg: #072420;
+  --exp-stat-border: rgba(241, 238, 232, 0.18);
+  --exp-stat-left: #0E4F4A;
+  --exp-stat-val: #F1EEE8;
+  --exp-stat-lbl: #D8E6E1;
+  --exp-stat-sub: #9FBAB3;
+  --exp-pill-active-bg: #F1EEE8;
+  --exp-pill-active-text: #041D1A;
+
+  /* Section 03: Technical Toolkit */
+  --skills-stage-glow: radial-gradient(ellipse 70% 60% at 60% 45%, rgba(14, 79, 74, 0.28) 0%, rgba(4, 29, 26, 0) 75%);
+  --skills-text-mono: #B8CFC8;
+  --skills-border-hairline: rgba(241, 238, 232, 0.16);
+  --skills-border-hover: rgba(241, 238, 232, 0.42);
+  --skills-nav-bg: #072622;
+  --skills-nav-hover-bg: #09302B;
+  --skills-nav-active-bg: #FAF8F3;
+  --skills-nav-active-border: #FAF8F3;
+  --skills-nav-active-text: #041D1A;
+  --skills-nav-active-count: #234742;
+  --skills-nav-border: rgba(241, 238, 232, 0.16);
+  --skills-card-bg: #072622;
+  --skills-card-border: rgba(241, 238, 232, 0.16);
+  --skills-card-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.45);
+  --skills-icon-bg: rgba(14, 79, 74, 0.45);
+  --skills-icon-border: rgba(241, 238, 232, 0.14);
+  --skills-outcomes-bg: #083530;
+  --skills-outcomes-border: rgba(241, 238, 232, 0.18);
+
+  /* Section 04: Projects */
+  --proj-stage-grad: radial-gradient(ellipse 58% 58% at 50% 48%, rgba(14, 79, 74, 0.45) 0%, rgba(8, 53, 48, 0.78) 46%, rgba(4, 29, 26, 0) 100%);
+  --proj-dock-bg: #082B27;
+  --proj-dock-border: rgba(241, 238, 232, 0.18);
+  --proj-pill-active-bg: #F1EEE8;
+  --proj-pill-active-text: #041D1A;
+  --proj-cta-bg: #F1EEE8;
+  --proj-cta-text: #041D1A;
+  --proj-drawer-bg: #082B27;
+  --proj-drawer-text: #F1EEE8;
+  --proj-drawer-backdrop: rgba(4, 29, 26, 0.56);
+
+  /* Section 05: Leadership & Volunteering */
+  --lv-stage-glow: radial-gradient(ellipse 68% 58% at 50% 54%, rgba(14, 79, 74, 0.28) 0%, rgba(4, 29, 26, 0) 74%);
+  --lv-text-mono: #B8CFC8;
+  --lv-border-hairline: rgba(241, 238, 232, 0.16);
+  --lv-border-hover: rgba(241, 238, 232, 0.38);
+  --lv-spine-color: rgba(241, 238, 232, 0.24);
+  --lv-card-bg: #072622;
+  --lv-card-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.55);
+  --lv-node-idle: #072622;
+  --lv-node-border: #F1EEE8;
+
+  /* Section 06: Achievements */
+  --lead-stage-grad: radial-gradient(ellipse 68% 60% at 60% 45%, rgba(14, 79, 74, 0.44) 0%, rgba(8, 53, 48, 0.65) 50%, rgba(4, 29, 26, 0) 100%);
+  --lead-spotlight-bg: #09322D;
+  --lead-spotlight-grad: radial-gradient(circle at 92% 8%, rgba(15, 82, 76, 0.95) 0%, rgba(9, 50, 45, 0.55) 50%, rgba(9, 50, 45, 0) 85%);
+  --lead-spotlight-border: rgba(241, 238, 232, 0.24);
+  --lead-face-grad: linear-gradient(135deg, #09322D 0%, #0F524C 100%);
+  --lead-face-border: rgba(241, 238, 232, 0.24);
+  --lead-dock-bg: #072420;
+  --lead-dock-border: rgba(241, 238, 232, 0.18);
+  --lead-coding-bg: #0B3A35;
+  --lead-coding-border: rgba(241, 238, 232, 0.22);
+
+  /* Section 07: Certificates */
+  --cred-stage-grad: radial-gradient(ellipse 62% 54% at 50% 48%, rgba(14, 79, 74, 0.46) 0%, rgba(8, 53, 48, 0.72) 50%, rgba(4, 29, 26, 0) 100%);
+  --cred-dock-bg: #082B27;
+  --cred-dock-border: rgba(241, 238, 232, 0.18);
+  --cred-strip-bg: rgba(4, 29, 26, 0.45);
+  --cred-cta-bg: #F1EEE8;
+  --cred-cta-text: #041D1A;
+
+  /* Section 08: Contact & Footer */
+  --bg-page: #041D1A;
+  --bg-glow: rgba(14, 79, 74, 0.42);
+  --bg-glow-mid: rgba(8, 53, 48, 0.26);
+  --contact-text-primary: #F1EEE8;
+  --contact-text-secondary: #B8CFC8;
+  --contact-text-copy: #D8E6E1;
+  --contact-text-accent-hover: #FF9587;
+  --btn-primary-bg: #F1EEE8;
+  --btn-primary-text: #041D1A;
+  --btn-primary-hover: #FAF8F3;
+  --btn-secondary-bg: #072420;
+  --btn-secondary-text: #F1EEE8;
+  --btn-secondary-border: rgba(241, 238, 232, 0.24);
+  --btn-secondary-hover: rgba(241, 238, 232, 0.65);
+  --panel-bg: #072420;
+  --panel-border: rgba(241, 238, 232, 0.18);
+  --panel-divider: rgba(241, 238, 232, 0.14);
+  --panel-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.55);
+  --card-bg: #0A3934;
+  --card-grad-top: #0A3934;
+  --card-grad-bot: #062521;
+  --card-sheen: rgba(18, 94, 87, 0.68);
+  --card-border: rgba(241, 238, 232, 0.28);
+  --card-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.65);
+  --lanyard-base: #0A3934;
+  --lanyard-sheen: #125E57;
+  --lanyard-stitch: rgba(241, 238, 232, 0.35);
+  --lanyard-ring-stroke: #F1EEE8;
+  --punch-bg: #041D1A;
+  --id-photo-bg: #0A2B26;
+  --footer-border: rgba(241, 238, 232, 0.14);
+  --footer-text: #9FBAB3;
+}

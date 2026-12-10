@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+.wrangler/
+*.local
+
+# Environment files & archives
+.env
+.env.*
+*.zip
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Stitch raw reference snapshots
+_stitch_reference/
+
+# Raw unorganized media backups (copied into public/assets/)
+treasury/
+
+# Local audit notes
+Portfolio_Audit_and_Copy_Rewrite.md
