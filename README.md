@@ -7,7 +7,7 @@ Personal portfolio for Sathya R V — B.E. Computer Science and Engineering unde
 - **Framework:** React 19, TypeScript
 - **Build Tooling:** Vite 6
 - **Styling & Motion:** Tailwind CSS, custom CSS custom-property theming (Light / Dark), custom 3D CSS motion and scroll-driven interactions
-- **Hosting:** Cloudflare Workers Static Assets (`wrangler.jsonc`)
+- **Hosting:** Cloudflare Pages
 
 ## Local Development
 
@@ -25,10 +25,11 @@ npm run build
 
 ## Deployment
 
-Production assets are built into `./dist` via `npm run build` and served using Cloudflare Workers Static Assets configured in `wrangler.jsonc` (`directory: "./dist"`, `not_found_handling: "404-page"`). Before deploying to your live Cloudflare Workers route, replace `<YOUR_PRODUCTION_URL>` in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `src/data/portfolioData.ts`.
+This site is built as a static bundle via Vite (`npm run build` outputting to `./dist`) and deployed directly with **Cloudflare Pages** (serving `public/404.html`, `public/_headers`, `robots.txt`, and `sitemap.xml` directly from the build output).
 
-Deploy with Wrangler after building:
+Cloudflare Pages build settings:
 
-```bash
-npx wrangler deploy
-```
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+
+Before deploying to your live Cloudflare Pages domain, replace `<YOUR_PRODUCTION_URL>` in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `src/data/portfolioData.ts`.
