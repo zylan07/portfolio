@@ -37,7 +37,9 @@ export const HeroSection: React.FC = () => {
       preloadLink.id = 'hero-portrait-preload';
       preloadLink.rel = 'preload';
       preloadLink.as = 'image';
+      preloadLink.href = portraitSrc;
       document.head.appendChild(preloadLink);
+      return;
     }
     preloadLink.href = portraitSrc;
   }, [portraitSrc]);
@@ -240,37 +242,39 @@ export const HeroSection: React.FC = () => {
           </button>
         </nav>
 
-        {/* HERO VISUAL STAGE: Stacked on <1024px, dissolved into poster canvas on lg+ */}
-        <div className="relative w-full h-[290px] sm:h-[360px] shrink-0 lg:contents">
-          {/* LAYER 2 (Behind Portrait): GIANT DISPLAY WORDMARK "Sathya" with hidden top clipping mask */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-x-0 top-4 lg:top-14 z-10 flex justify-center px-4 md:px-6 overflow-hidden pb-6"
-          >
-            <span className="anim-name-drop giant-wordmark block text-center w-full">
-              Sathya
-            </span>
-          </div>
+        {/* HERO VISUAL STAGE: Top-anchored under nav on <1024px, dissolved into poster canvas on lg+ */}
+        <div className="hero-visual-bay relative w-full flex-1 min-h-0 flex flex-col items-center justify-start pt-4 sm:pt-5 lg:contents">
+          <div className="hero-poster-centerpiece relative w-full flex-1 min-h-0 flex flex-col items-center justify-end pt-7 sm:pt-10 lg:contents">
+            {/* LAYER 2 (Behind Portrait): GIANT DISPLAY WORDMARK "Sathya" */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-x-0 top-0 lg:top-14 z-10 flex justify-center px-4 md:px-6 overflow-hidden pb-6"
+            >
+              <span className="anim-name-drop giant-wordmark block text-center w-full">
+                Sathya
+              </span>
+            </div>
 
-          {/* LAYER 3 (Middle — OVERLAPPING IN FRONT OF GIANT TEXT): Seamless Cutout Portrait */}
-          <div className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-[90%] lg:h-[85%] z-20 flex justify-center items-end">
-            {portraitSrc && (
-              <img
-                id="hero-portrait-img"
-                src={portraitSrc}
-                width={600}
-                height={896}
-                fetchPriority="high"
-                decoding="sync"
-                alt="Sathya R V Portrait"
-                className="anim-portrait-rise h-full w-auto max-w-none object-contain object-bottom block"
-              />
-            )}
+            {/* LAYER 3 (Middle — OVERLAPPING IN FRONT OF GIANT TEXT): Seamless Cutout Portrait */}
+            <div className="pointer-events-none select-none relative z-20 flex-1 min-h-0 w-full lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[85%] flex justify-center items-end">
+              {portraitSrc && (
+                <img
+                  id="hero-portrait-img"
+                  src={portraitSrc}
+                  width={600}
+                  height={896}
+                  fetchPriority="high"
+                  decoding="sync"
+                  alt="Sathya R V Portrait"
+                  className="anim-portrait-rise hero-portrait-img h-full w-auto max-w-[92vw] lg:max-w-none object-contain object-bottom block"
+                />
+              )}
+            </div>
           </div>
         </div>
 
         {/* LAYER 4 (Front): BOTTOM ROW (Left Editorial Block + Right Bio & Metrics) */}
-        <div className="hero-bottom-row relative z-30 mt-auto max-w-[1520px] mx-auto w-full px-5 sm:px-7 lg:px-10 pb-6 sm:pb-8 lg:pb-28 pt-4 lg:pt-0 flex flex-col lg:flex-row lg:items-start justify-between gap-6 pointer-events-auto">
+        <div className="hero-bottom-row relative z-30 shrink-0 max-w-[1520px] mx-auto w-full px-4 sm:px-7 lg:px-10 pb-2 sm:pb-6 lg:pb-24 pt-2 sm:pt-4 lg:pt-0 flex flex-col lg:flex-row lg:items-start justify-between gap-2.5 sm:gap-5 pointer-events-auto">
           {/* 1. LOWER-LEFT EDITORIAL BLOCK */}
           <div className="anim-slide-left w-full lg:max-w-[390px] flex flex-col items-start">
             <div className="inline-flex items-center gap-2">
@@ -280,24 +284,29 @@ export const HeroSection: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="mt-2.5 font-editorial text-[clamp(1.35rem,2.4vw,1.875rem)] leading-[1.18] hero-text-primary">
+            <h1 className="mt-1.5 sm:mt-2.5 font-editorial text-[clamp(1.3rem,2.4vw,1.875rem)] leading-[1.15] hero-text-primary">
               <span className="sr-only">Sathya R V — </span>
               Full-Stack &amp; AI/ML Developer
             </h1>
 
-            <p className="mt-2.5 font-sans text-editorial-body hero-text-secondary">
-              Built the website, registration and certificate systems for TechByte Summit &apos;26,
-              and ML apps like CitySafe.
+            <p className="mt-1.5 sm:mt-2.5 font-sans text-[13.5px] sm:text-editorial-body leading-snug sm:leading-normal hero-text-secondary">
+              <span className="md:hidden">
+                Web platforms, AI tools &amp; TechByte &apos;26 systems.
+              </span>
+              <span className="hidden md:inline">
+                Built TechByte Summit &apos;26&apos;s website, registration, and certificate portal,
+                plus AI/ML apps like CitySafe and ASCEND.
+              </span>
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            <div className="mt-3 sm:mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <a
                 href="#projects"
                 onClick={(e) => {
                   e.preventDefault();
                   jumpTo('projects');
                 }}
-                className="btn-hover-lift cta-arrow-nudge hero-cta-primary h-10 px-5 rounded-full font-sans text-xs font-bold inline-flex items-center gap-2 hover:opacity-95"
+                className="btn-hover-lift cta-arrow-nudge hero-cta-primary h-9 sm:h-10 px-4 sm:px-5 rounded-full font-sans text-xs font-bold inline-flex items-center gap-2 hover:opacity-95 whitespace-nowrap"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-coral inline-block" />
                 <span>Explore Work</span>
@@ -310,7 +319,7 @@ export const HeroSection: React.FC = () => {
                 href={RESUME_PDF_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-hover-lift cta-arrow-nudge hero-cta-outline h-10 px-5 rounded-full font-mono text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5"
+                className="btn-hover-lift cta-arrow-nudge hero-cta-outline h-9 sm:h-10 px-4 sm:px-5 rounded-full font-mono text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>RESUME PDF</span>
                 <span className="arrow-glyph" aria-hidden="true">
@@ -321,16 +330,15 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* 2. LOWER-RIGHT BIO & METRICS */}
-          <div className="anim-slide-right w-full lg:max-w-[310px] grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-5 items-end lg:items-stretch">
-            <p className="mt-0 font-serif text-poster-bio hero-text-secondary">
-              B.E. CSE student at KPRIET, consistently among top academic performers alongside three
-              web and AI internships and Best UI recognition.
+          <div className="anim-slide-right w-full lg:max-w-[310px] grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-5 items-end lg:items-stretch">
+            <p className="hidden md:block mt-0 font-serif text-poster-bio hero-text-secondary">
+              Pre-final-year CSE builder at KPRIET. Three web/AI internships, Best UI Website, 9.06 CGPA.
             </p>
 
-            <div className="flex items-start gap-8 lg:gap-10">
-              <div className="flex flex-col gap-1.5">
+            <div className="flex items-start gap-7 sm:gap-8 lg:gap-10">
+              <div className="flex flex-col gap-1">
                 <div className="inline-flex items-center gap-1.5">
-                  <span className="font-display text-[clamp(1.75rem,3vw,2.625rem)] leading-none font-bold hero-text-primary tabular-nums">
+                  <span className="font-display text-[clamp(1.6rem,3vw,2.625rem)] leading-none font-bold hero-text-primary tabular-nums">
                     700+
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-coral inline-block -mt-4" />
@@ -340,8 +348,8 @@ export const HeroSection: React.FC = () => {
                 </span>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <span className="font-display text-[clamp(1.75rem,3vw,2.625rem)] leading-none font-bold hero-text-primary tabular-nums">
+              <div className="flex flex-col gap-1">
+                <span className="font-display text-[clamp(1.6rem,3vw,2.625rem)] leading-none font-bold hero-text-primary tabular-nums">
                   9.06
                 </span>
                 <span className="font-sans text-poster-stat-label hero-text-secondary">
